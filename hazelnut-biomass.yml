@@ -9,12 +9,13 @@ dependencies:
   - ipykernel
   - laspy
   - lazrs-python
+  - libblas=*=*openblas
   - matplotlib
   - numpy
   - pandas
   - pytest
   - rasterio
-  - ruff
+  - ruff=0.17.0
   - scikit-image>=0.26
   - scikit-learn
   - scipy
