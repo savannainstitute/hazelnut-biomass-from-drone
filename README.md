@@ -213,7 +213,7 @@ The CSV must contain at minimum `biomass_kg` and `volume_m3` columns. Optional `
 - LAS coordinate units assumed to be meters. The SMRF window, IDW radius, and buffer parameters are all specified in meters.
 - Single-return or classified inputs. The DSM uses `ReturnNumber == 1` (first returns). Multi-return data where first returns are not classified will work; unclassified single-return data (e.g., some SfM outputs) should also work if all returns are flagged as return 1.
 - Allometric equations are hazelnut-specific. Coefficients were fitted to hazelnut destructive harvest data and are not expected to generalize to other species or canopy architectures without re-fitting.
-- PDAL must be conda-installed in the same environment as the Python that runs the pipeline. The pipeline starts that environment's PDAL CLI via `subprocess`, so the environment need not be activated. PDAL is not pip-installable.
+- PDAL must be conda-installed in the same environment as the Python that runs the pipeline, which starts that environment's PDAL CLI via `subprocess`. PDAL is not pip-installable.
 - No GPU usage. All computation is CPU-based (numpy, rasterio, scikit-image, scipy).
 
 ---
