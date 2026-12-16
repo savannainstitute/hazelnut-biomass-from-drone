@@ -9,12 +9,14 @@ dependencies:
   - ipykernel
   - laspy
   - lazrs-python
+  # MKL does not load when the env's Python is started without activation.
   - libblas=*=*openblas
   - matplotlib
   - numpy
   - pandas
   - pytest
   - rasterio
+  # The version savannainstitute/standards pins for its ruff check.
   - ruff=0.17.0
   - scikit-image>=0.26
   - scikit-learn
