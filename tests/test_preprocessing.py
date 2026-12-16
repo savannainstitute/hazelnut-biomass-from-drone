@@ -7,6 +7,8 @@ biomass conda env.
 Run from the repository root with: python -m pytest tests
 """
 
+import sys
+
 import geopandas as gpd
 import laspy
 import numpy as np
@@ -200,3 +202,20 @@ def test_las_without_a_crs_raises(tmp_path):
     extent = write_extent(tmp_path / "extent.shp", [TRIANGLE])
     with pytest.raises(ValueError, match="LAS file has no CRS"):
         preprocessing.get_crop_polygon_wkt(extent, las_path)
+
+
+def test_pdal_runs_with_no_environment_folder_on_path(tmp_path, monkeypatch):
+    las_path = write_las(tmp_path / "cloud.las")
+    out_path = tmp_path / "copy.las"
+    monkeypatch.setenv("PATH", "")
+    preprocessing.run_pdal_pipeline([las_path, str(out_path)])
+    assert laspy.read(out_path).header.point_count == (
+        laspy.read(las_path).header.point_count
+    )
+
+
+def test_missing_pdal_raises_naming_the_folder(tmp_path, monkeypatch):
+    monkeypatch.setattr(sys, "prefix", str(tmp_path))
+    with pytest.raises(FileNotFoundError) as error:
+        preprocessing.run_pdal_pipeline([])
+    assert str(tmp_path) in str(error.value)

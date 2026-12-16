@@ -12,13 +12,39 @@ Steps:
 
 import logging
 import os
+import shutil
 import subprocess
+import sys
 
 import geopandas as gpd
 import laspy
 import numpy as np
 import rasterio
 from rasterio.warp import Resampling, reproject
+
+
+def pdal_executable():
+    """
+    Return the path of the pdal program in the running interpreter's env.
+
+    Raises:
+        FileNotFoundError: If that environment has no pdal program.
+
+    Returns:
+        str: The path of the pdal program.
+    """
+    # conda puts a package's programs in Library/bin on Windows, else bin.
+    if os.name == 'nt':
+        folder = os.path.join(sys.prefix, 'Library', 'bin')
+    else:
+        folder = os.path.join(sys.prefix, 'bin')
+    found = shutil.which('pdal', path=folder)
+    if found is None:
+        raise FileNotFoundError(
+            f"pdal not found in {folder}; install PDAL into this "
+            "interpreter's conda environment"
+        )
+    return found
 
 
 def run_pdal_pipeline(pipeline_json):
@@ -43,7 +69,9 @@ def run_pdal_pipeline(pipeline_json):
         pipeline_path = f.name
     try:
         result = subprocess.run(
-            ['pdal', 'pipeline', pipeline_path], capture_output=True, text=True
+            [pdal_executable(), 'pipeline', pipeline_path],
+            capture_output=True,
+            text=True,
         )
         if result.returncode != 0:
             logging.error(f"PDAL pipeline failed: {result.stderr}")
