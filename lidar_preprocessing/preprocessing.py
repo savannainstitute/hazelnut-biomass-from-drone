@@ -14,13 +14,14 @@ import logging
 import os
 import shutil
 import subprocess
-import sys
 
 import geopandas as gpd
 import laspy
 import numpy as np
 import rasterio
 from rasterio.warp import Resampling, reproject
+
+from lidar_preprocessing import library_folder
 
 
 def pdal_executable():
@@ -33,11 +34,7 @@ def pdal_executable():
     Returns:
         str: The path of the pdal program.
     """
-    # conda puts a package's programs in Library/bin on Windows, else bin.
-    if os.name == 'nt':
-        folder = os.path.join(sys.prefix, 'Library', 'bin')
-    else:
-        folder = os.path.join(sys.prefix, 'bin')
+    folder = os.path.join(library_folder(), 'bin')
     found = shutil.which('pdal', path=folder)
     if found is None:
         raise FileNotFoundError(

@@ -214,6 +214,7 @@ The CSV must contain at minimum `biomass_kg` and `volume_m3` columns. Optional `
 - Single-return or classified inputs. The DSM uses `ReturnNumber == 1` (first returns). Multi-return data where first returns are not classified will work; unclassified single-return data (e.g., some SfM outputs) should also work if all returns are flagged as return 1.
 - Allometric equations are hazelnut-specific. Coefficients were fitted to hazelnut destructive harvest data and are not expected to generalize to other species or canopy architectures without re-fitting.
 - PDAL must be conda-installed in the same environment as the Python that runs the pipeline, which starts that environment's PDAL CLI via `subprocess`. PDAL is not pip-installable.
+- The environment's Python can be started without `conda activate`. The pipeline then sets `GDAL_DATA` and `GDAL_DRIVER_PATH` itself where they are unset, so GDAL's data files and plugin drivers (on Windows HDF5, TileDB, Arrow and Parquet) are found. In a script or notebook, import the pipeline before rasterio or pyogrio. On Windows, PDAL's `filters.python` and `readers.numpy` are not available on such a start; the pipeline uses neither.
 - No GPU usage. All computation is CPU-based (numpy, rasterio, scikit-image, scipy).
 
 ---
