@@ -192,7 +192,12 @@ def main(argv=None):
 
     try:
         df_full, df = load_data(args.csv)
-    except Exception as e:  # noqa: BLE001  any load error is reported
+    except (
+        OSError,
+        UnicodeDecodeError,
+        pd.errors.EmptyDataError,
+        pd.errors.ParserError,
+    ) as e:
         print(f"Error loading data: {e}")
         return 2
 
