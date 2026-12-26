@@ -194,7 +194,7 @@ Error bounds are added as AGB and carbon columns at ±1 relative RMSE.
 
 - `notebooks/hazelnut_biomass_from_drone.ipynb`: Full pipeline walkthrough with step-by-step commentary.
 
-Run with the `hazelnut-biomass` kernel (installed as `ipykernel` in the conda environment). It writes each stage's results to that stage's `sample_data/outputs/` folder, which it creates and git ignores.
+Run with the `hazelnut-biomass` kernel (installed as `ipykernel` in the conda environment). Its output folders are each stage's `sample_data/outputs/`, which git ignores.
 
 ---
 
