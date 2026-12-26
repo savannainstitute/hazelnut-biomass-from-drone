@@ -42,6 +42,7 @@ hazelnut-biomass-from-drone/
 └── tests/
     ├── test_biomass.py              # Biomass and carbon equations
     ├── test_environment.py          # What the conda environment gives the pipeline
+    ├── test_lr.py                   # How lr.py reports a CSV it cannot load
     ├── test_preprocessing.py        # Cropping, resolution and CHM generation
     └── test_segmentation.py         # Tree top refinement, segmentation and volume
 ```
