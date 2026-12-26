@@ -22,23 +22,29 @@ Both LiDAR and SfM acquisition modes are supported with separate allometric mode
 hazelnut-biomass-from-drone/
 ├── main.py                          # End-to-end pipeline entry point
 ├── hazelnut-biomass.yml             # Conda environment specification
+├── conftest.py                      # Marks the repository root for pytest
+├── LICENSE
 ├── lidar_preprocessing/
+│   ├── __init__.py                  # Sets GDAL's variables on a start without activation
 │   ├── preprocessing.py             # Ground classification, DTM/DSM/CHM generation
-│   └── sample_data/
-│       ├── inputs/sample_orchard.las
-│       └── outputs/                 # Pre-computed sample outputs
+│   └── sample_data/inputs/          # Sample point cloud (sample_orchard.las)
 ├── canopy_segmentation/
+│   ├── __init__.py
 │   ├── segmentation.py              # Tree top refinement + watershed segmentation
-│   └── sample_data/
-│       ├── inputs/                  # Sample marker shapefile (sample_orchard_trees.shp)
-│       └── outputs/                 # Pre-computed sample segments and treetops
+│   └── sample_data/inputs/          # Sample marker shapefile (sample_orchard_trees.shp)
 ├── biomass_estimation/
-│   ├── biomass.py                   # Volume calculation + allometric equations
-│   └── sample_data/outputs/         # Pre-computed sample biomass results
+│   ├── __init__.py
+│   └── biomass.py                   # Volume calculation + allometric equations
 ├── notebooks/
 │   └── hazelnut_biomass_from_drone.ipynb   # Full pipeline walkthrough notebook
-└── supplemental/
-    └── lr.py                        # Regression diagnostics for allometric model fitting
+├── supplemental/
+│   └── lr.py                        # Regression diagnostics for allometric model fitting
+└── tests/
+    ├── test_biomass.py              # Biomass and carbon equations
+    ├── test_environment.py          # What the conda environment gives the pipeline
+    ├── test_lr.py                   # How lr.py reports a CSV it cannot load
+    ├── test_preprocessing.py        # Cropping, resolution and CHM generation
+    └── test_segmentation.py         # Tree top refinement, segmentation and volume
 ```
 
 ---
@@ -50,7 +56,7 @@ hazelnut-biomass-from-drone/
 1. Install [Miniconda](https://docs.conda.io/en/latest/miniconda.html) or Mambaforge.
 2. Clone this repository:
    ```powershell
-   git clone https://github.com/<your-org>/hazelnut-biomass-from-drone.git
+   git clone https://github.com/savannainstitute/hazelnut-biomass-from-drone.git
    cd hazelnut-biomass-from-drone
    ```
 3. Create and activate the conda environment:
@@ -189,7 +195,17 @@ Error bounds are added as AGB and carbon columns at ±1 relative RMSE.
 
 - `notebooks/hazelnut_biomass_from_drone.ipynb`: Full pipeline walkthrough with step-by-step commentary.
 
-Run with the `hazelnut-biomass` kernel (installed as `ipykernel` in the conda environment).
+Run with the `hazelnut-biomass` kernel (installed as `ipykernel` in the conda environment). Its output folders are each stage's `sample_data/outputs/`, which git ignores.
+
+---
+
+## Tests
+
+From the repository root, with the environment activated:
+
+```powershell
+python -m pytest tests
+```
 
 ---
 
@@ -203,7 +219,7 @@ The ground-truth CSV will be released in `supplemental/` upon publication. Once 
 python supplemental/lr.py --csv "supplemental/ground_truth.csv" --plot
 ```
 
-The CSV must contain at minimum `biomass_kg` and `volume_m3` columns. Optional `site` and `treeID` columns are dropped before fitting.
+The CSV must contain at minimum `biomass_kg` and `volume_m3` columns. Optional `site` and `treeID` columns are dropped before fitting when the CSV has both.
 
 ---
 
