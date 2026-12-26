@@ -59,6 +59,15 @@ def test_a_csv_pandas_cannot_read_is_reported_with_exit_code_2(
     assert_reported_as_a_load_error(path, reason, capsys)
 
 
+def test_a_zip_that_is_no_archive_is_reported_with_exit_code_2(
+    tmp_path, capsys
+):
+    path = tmp_path / "data.zip"
+    path.write_bytes(b"biomass_kg,volume_m3\n1,2\n")
+
+    assert_reported_as_a_load_error(path, "not a zip file", capsys)
+
+
 def test_an_error_that_is_no_load_error_leaves_main(tmp_path):
     path = tmp_path / "data.csv"
     path.write_bytes(b"biomass_kg,volume_m3\n1,2\n2,4\n3,7\n")

@@ -16,6 +16,7 @@ import argparse
 import os
 import sys
 import warnings
+import zipfile
 
 import numpy as np
 import pandas as pd
@@ -197,6 +198,7 @@ def main(argv=None):
         UnicodeDecodeError,
         pd.errors.EmptyDataError,
         pd.errors.ParserError,
+        zipfile.BadZipFile,
     ) as e:
         print(f"Error loading data: {e}")
         return 2
