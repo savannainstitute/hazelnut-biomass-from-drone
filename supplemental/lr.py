@@ -13,10 +13,13 @@ biomass–volume relationships. It performs the following tasks:
 """
 
 import argparse
+import lzma
 import os
 import sys
+import tarfile
 import warnings
 import zipfile
+import zlib
 
 import numpy as np
 import pandas as pd
@@ -194,11 +197,16 @@ def main(argv=None):
     try:
         df_full, df = load_data(args.csv)
     except (
+        AssertionError,
+        EOFError,
+        ImportError,
+        NotImplementedError,
         OSError,
-        UnicodeDecodeError,
-        pd.errors.EmptyDataError,
-        pd.errors.ParserError,
+        ValueError,
+        lzma.LZMAError,
+        tarfile.ReadError,
         zipfile.BadZipFile,
+        zlib.error,
     ) as e:
         print(f"Error loading data: {e}")
         return 2
