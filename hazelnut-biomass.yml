@@ -18,7 +18,7 @@ dependencies:
   - proj-data
   - pytest
   - rasterio
-  # The version savannainstitute/standards pins for its ruff check.
+  # The ruff version savannainstitute/.github pins in its pyproject.toml.
   - ruff=0.17.0
   - scikit-image>=0.26
   - scikit-learn
